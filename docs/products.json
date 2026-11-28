@@ -3,15 +3,23 @@
   "products": [
     {
       "type": "NON_CONSUMABLE",
-      "productId": "com.enludus.daily.template.pro",
-      "referenceName": "Pro",
+      "productId": "com.enludus.daily.021.pro",
+      "referenceName": "Island Post Pro",
       "price": 480,
       "familySharable": true,
-      "reviewNote": "Pro を買うと、すべての〇〇と詳しい振り返りが使えます。課金の画面は設定 > Pro から開けます。",
+      "reviewNote": "Pro を買うと、小島 5 つ（住人 12 人）・過去 30 日の島・のんびりモード・郵便屋さんの服が使えます。課金の画面はホームの設定 > Pro を見る から開けます。",
       "reviewScreenshot": "docs/iap/paywall.png",
       "localizations": [
-        {"locale": "ja", "name": "Pro", "description": "すべての〇〇と詳しい振り返り"},
-        {"locale": "en-US", "name": "Pro", "description": "All 〇〇 and detailed reviews"}
+        {
+          "locale": "ja",
+          "name": "しまの郵便屋さん Pro",
+          "description": "小島 8 つ・住人 24 人・過去 30 日の島・のんびりモード"
+        },
+        {
+          "locale": "en-US",
+          "name": "Island Post Pro",
+          "description": "8 islets, 24 islanders, past 30 days and relaxed mode"
+        }
       ]
     }
   ]

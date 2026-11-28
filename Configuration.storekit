@@ -1,0 +1,21 @@
+{
+  "identifier" : "1A5E0021",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "480",
+      "familyShareable" : true,
+      "internalID" : "1A5E0021-0001",
+      "localizations" : [
+        { "description" : "小島 8 つ・住人 24 人・過去 30 日の島・のんびりモード", "displayName" : "しまの郵便屋さん Pro", "locale" : "ja" },
+        { "description" : "8 islets, 24 islanders, past 30 days and relaxed mode", "displayName" : "Island Post Pro", "locale" : "en_US" }
+      ],
+      "productID" : "com.enludus.daily.021.pro",
+      "referenceName" : "Island Post Pro",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : { "_locale" : "ja_JP", "_storefront" : "JPN" },
+  "subscriptionGroups" : [],
+  "version" : { "major" : 3, "minor" : 0 }
+}

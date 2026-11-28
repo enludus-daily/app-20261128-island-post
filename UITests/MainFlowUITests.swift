@@ -8,13 +8,33 @@ import XCTest
 /// その日のアプリの主な流れ。
 enum MainFlow {
     /// 起動引数（見本のデータで開くなど。保存されたデータを壊さないもの）
-    static let launchArguments: [String] = []
+    static let launchArguments: [String] = ["-uiTestFresh"]
 
     /// 1 操作ずつ。各操作のあとに撮る。
+    /// 案内 3 ページ → 今日の配達 → 自転車 → 近い順で引く → 出発 → 結果を閉じる → 住人 → おみやげ → 練習 → 引いて消す → 戻る → 設定
     static let steps: [Step] = [
-        .tap("main.increment"),
-        .tap("main.increment"),
-        .tap("main.reset"),
+        .tap("main.onboardNext"),
+        .tap("main.onboardNext"),
+        .tap("main.onboardStart"),
+        .tap("main.daily"),
+        .tap("main.tool.bike"),
+        .tap("main.hint"),
+        .tap("main.depart"),
+        .wait(3.0),
+        .tap("main.close"),
+        .tap("main.residents"),
+        .tap("main.close"),
+        .tap("main.gifts"),
+        .tap("main.close"),
+        .tap("main.practice"),
+        .tap("main.tool.boat"),
+        .tap("main.hint"),
+        .tap("main.undo"),
+        .tap("main.quit"),
+        .tap("main.days"),
+        .tap("main.close"),
+        .tap("main.settings"),
+        .tap("main.close"),
     ]
 }
 
