@@ -11,15 +11,15 @@ struct PlayView: View {
             if sizeClass == .regular {
                 GeometryReader { geo in
                     // 右の列は画面の 45% まで（狭い画面で地図がつぶれないように）
-                    let side = min(340, max(240, geo.size.width * 0.45))
+                    let side = min(340, max(220, geo.size.width * 0.5))
                     HStack(spacing: Theme.gapM) {
                         MapArea().padding(.vertical, Theme.gapM)
                         VStack(spacing: Theme.gapM) {
-                            PlayHeader()
+                            PlayHeader(compact: side < 300)
                             SunBar()
                             ScrollView { MailList() }
                             ToolPicker()
-                            ActionBar()
+                            ActionBar(compact: side < 300)
                         }
                         .frame(width: side)
                         .padding(.vertical, Theme.gapM)
@@ -46,6 +46,7 @@ struct PlayView: View {
 /// 上：閉じる・どの島か・ヒント
 struct PlayHeader: View {
     @Environment(AppModel.self) private var model
+    var compact = false
 
     var title: String {
         switch model.run {
@@ -73,11 +74,16 @@ struct PlayHeader: View {
             }
             Spacer(minLength: 0)
             Button { model.drawNearest() } label: {
-                Label(tr("近い順で引く", "Nearest first"), systemImage: "wand.and.stars").font(Theme.small(13))
-                    .padding(.horizontal, 10)
+                if compact {
+                    Image(systemName: "wand.and.stars").font(.system(size: 15, weight: .bold))
+                } else {
+                    Label(tr("近い順で引く", "Nearest first"), systemImage: "wand.and.stars").font(Theme.small(13))
+                        .padding(.horizontal, 10)
+                }
             }
             .buttonStyle(ToyButtonStyle(fill: Theme.seaFar, edge: Color(hex: 0x074854), text: .white, height: 36))
-            .frame(width: 138)
+            .frame(width: compact ? 44 : 138)
+            .accessibilityLabel(tr("近い順で引く", "Nearest first"))
             .disabled(model.walking)
             .accessibilityIdentifier("main.hint")
         }
@@ -108,6 +114,7 @@ struct SunBar: View {
             HStack(alignment: .firstTextBaseline) {
                 Text(model.walking ? tr("いま", "Now") : tr("帰る時刻", "Done at")).font(Theme.small(12)).foregroundStyle(Theme.inkSoft)
                 Text(Clock.label(shown)).font(Theme.number(24)).foregroundStyle(late ? Theme.post : Theme.ink)
+                    .lineLimit(1).fixedSize()
                     .contentTransition(.numericText())
                     .animation(.snappy(duration: 0.2), value: shown)
                 Spacer()
@@ -268,16 +275,25 @@ struct ToolPicker: View {
 /// 下に固定：1 つ戻る・全部消す・出発
 struct ActionBar: View {
     @Environment(AppModel.self) private var model
+    /// 狭い列では「戻る」「消す」を絵だけにする（出発の幅を残す）
+    var compact = false
     var body: some View {
+        let side: CGFloat = compact ? 50 : 92
         HStack(spacing: 8) {
-            Button { model.undo() } label: { Label(tr("戻る", "Undo"), systemImage: "arrow.uturn.backward") }
+            Button { model.undo() } label: {
+                if compact { Image(systemName: "arrow.uturn.backward") } else { Label(tr("戻る", "Undo"), systemImage: "arrow.uturn.backward") }
+            }
                 .buttonStyle(ToyButtonStyle.white)
-                .frame(width: 92)
+                .frame(width: side)
+                .accessibilityLabel(tr("戻る", "Undo"))
                 .disabled(model.walking || model.draft.isEmpty)
                 .accessibilityIdentifier("main.undo")
-            Button { model.clearRoute() } label: { Label(tr("消す", "Clear"), systemImage: "eraser") }
+            Button { model.clearRoute() } label: {
+                if compact { Image(systemName: "eraser") } else { Label(tr("消す", "Clear"), systemImage: "eraser") }
+            }
                 .buttonStyle(ToyButtonStyle.white)
-                .frame(width: 92)
+                .frame(width: side)
+                .accessibilityLabel(tr("消す", "Clear"))
                 .disabled(model.walking || model.draft.isEmpty)
                 .accessibilityIdentifier("main.clear")
             Button { model.depart() } label: {

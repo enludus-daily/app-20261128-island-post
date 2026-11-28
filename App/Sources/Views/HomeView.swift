@@ -8,10 +8,10 @@ struct HomeView: View {
     var body: some View {
         ZStack {
             LinearGradient(colors: [Theme.seaLight, Theme.sea], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
-            if sizeClass == .regular {
-                GeometryReader { geo in
-                    let side = min(340, max(240, geo.size.width * 0.45))
-                    HStack(spacing: Theme.gapM) {
+            GeometryReader { geo in
+                // 2 列は広い画面（幅 600pt 以上）だけ。狭いときは縦に並べる
+                if sizeClass == .regular && geo.size.width >= 600 {
+                    HStack(spacing: Theme.gapL) {
                         VStack(spacing: Theme.gapM) {
                             HomeHeader()
                             IslandCard()
@@ -23,22 +23,22 @@ struct HomeView: View {
                             Spacer(minLength: 0)
                             DailyButton()
                         }
-                        .frame(width: side)
+                        .frame(width: min(360, geo.size.width * 0.42))
                     }
-                    .padding(Theme.gapM)
-                }
-            } else {
-                VStack(spacing: Theme.gapM) {
-                    HomeHeader()
-                    IslandCard()
-                    TodayCard()
-                    BridgeCard()
-                    HomeMenu()
-                }
-                .padding(.horizontal, Theme.gapM)
-                .padding(.top, Theme.gapS)
-                .safeAreaInset(edge: .bottom) {
-                    DailyButton().padding(.horizontal, Theme.gapM).padding(.bottom, Theme.gapS).padding(.top, 4)
+                    .padding(Theme.gapL)
+                } else {
+                    VStack(spacing: Theme.gapM) {
+                        HomeHeader()
+                        IslandCard()
+                        TodayCard()
+                        BridgeCard()
+                        HomeMenu()
+                    }
+                    .padding(.horizontal, Theme.gapM)
+                    .padding(.top, Theme.gapS)
+                    .safeAreaInset(edge: .bottom) {
+                        DailyButton().padding(.horizontal, Theme.gapM).padding(.bottom, Theme.gapS).padding(.top, 4)
+                    }
                 }
             }
         }
