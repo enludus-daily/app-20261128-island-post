@@ -265,6 +265,17 @@
         }
       }
     },
+    "しまの郵便屋さん %@\\n%@ %d/%d通・%@ 帰着（日の入り %@）\\n%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Island Post %@\\n%@ %d/%d delivered · back %@ (sunset %@)\\n%@"
+          }
+        }
+      }
+    },
     "しまの郵便屋さん Pro": {
       "extractionState": "manual",
       "localizations": {
@@ -1009,6 +1020,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Missed (late)"
+          }
+        }
+      }
+    },
+    "結果を共有": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share result"
           }
         }
       }

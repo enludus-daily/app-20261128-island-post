@@ -23,9 +23,19 @@ struct SheetFrame<Content: View, Footer: View>: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Text(title).font(Theme.title(22)).foregroundStyle(Theme.ink)
+            Text(title).font(Theme.title(22)).foregroundStyle(.white)
+                .shadow(color: Theme.seaFar.opacity(0.35), radius: 0, x: 0, y: 2)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, Theme.gapL).padding(.top, Theme.gapL).padding(.bottom, Theme.gapS)
+                .padding(.horizontal, Theme.gapL).padding(.top, Theme.gapL).padding(.bottom, 26)
+                .background(alignment: .bottom) {
+                    // 上は海、波打ち際の泡を越えて砂浜になる
+                    ZStack(alignment: .bottom) {
+                        LinearGradient(colors: [Theme.sea, Theme.seaLight], startPoint: .top, endPoint: .bottom)
+                        WaveEdge().fill(Theme.foam).frame(height: 22).offset(y: 4)
+                        WaveEdge().fill(Theme.sand).frame(height: 18).offset(y: 6)
+                    }
+                    .allowsHitTesting(false)
+                }
             ScrollView { content.padding(.horizontal, Theme.gapL).padding(.bottom, Theme.gapL) }
         }
         .safeAreaInset(edge: .bottom) {
@@ -33,6 +43,25 @@ struct SheetFrame<Content: View, Footer: View>: View {
                 .background(Theme.sand.opacity(0.96))
         }
         .background(Theme.sand.ignoresSafeArea())
+    }
+}
+
+/// 波打ち際の形（上がゆるい波）
+struct WaveEdge: Shape {
+    func path(in r: CGRect) -> Path {
+        var p = Path()
+        p.move(to: CGPoint(x: r.minX, y: r.maxY))
+        p.addLine(to: CGPoint(x: r.minX, y: r.midY))
+        let n = 6
+        let w = r.width / CGFloat(n)
+        for i in 0..<n {
+            let x0 = r.minX + CGFloat(i) * w
+            p.addQuadCurve(to: CGPoint(x: x0 + w / 2, y: r.midY), control: CGPoint(x: x0 + w / 4, y: r.minY))
+            p.addQuadCurve(to: CGPoint(x: x0 + w, y: r.midY), control: CGPoint(x: x0 + w * 3 / 4, y: r.maxY))
+        }
+        p.addLine(to: CGPoint(x: r.maxX, y: r.maxY))
+        p.closeSubpath()
+        return p
     }
 }
 
@@ -136,6 +165,12 @@ struct ResultSheet: View {
                 }
             } footer: {
                 HStack(spacing: 8) {
+                    ShareLink(item: shareText(r)) {
+                        Image(systemName: "square.and.arrow.up").font(.system(size: 17, weight: .bold))
+                    }
+                    .buttonStyle(ToyButtonStyle.white)
+                    .frame(width: 56)
+                    .accessibilityLabel(tr("結果を共有", "Share result"))
                     Button(tr("もう一度", "Try again")) { model.retry() }
                         .buttonStyle(ToyButtonStyle.white)
                         .accessibilityIdentifier("main.retry")
@@ -154,6 +189,15 @@ struct ResultSheet: View {
             Text(value).font(Theme.number(20)).foregroundStyle(warn ? Theme.post : Theme.ink)
         }
         .frame(maxWidth: .infinity).padding(.vertical, 10).glass(Theme.radiusS)
+    }
+
+    /// 答えの道順は見せず、星と届いた数と時刻だけを共有する
+    func shareText(_ r: DeliveryResult) -> String {
+        let stars = String(repeating: "★", count: r.stars) + String(repeating: "☆", count: 3 - r.stars)
+        let bag = r.delivered.map { $0.kind == .parcel ? "📦" : ($0.kind == .express ? "📮" : "✉️") }.joined() + String(repeating: "▫️", count: r.missed.count)
+        let day = (r.day ?? model.today).replacingOccurrences(of: "-", with: "/")
+        return trf("しまの郵便屋さん %@\n%@ %d/%d通・%@ 帰着（日の入り %@）\n%@", "Island Post %@\n%@ %d/%d delivered · back %@ (sunset %@)\n%@",
+                   day, stars, r.delivered.count, r.delivered.count + r.missed.count, Clock.label(r.minutes), r.limit > 9_999 ? "-" : Clock.label(r.limit), bag)
     }
 
     func tip(_ r: DeliveryResult) -> String {

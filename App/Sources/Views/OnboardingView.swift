@@ -31,7 +31,7 @@ struct OnboardingView: View {
                 .id(page)
                 .transition(.opacity.combined(with: .offset(y: 8)))
             }
-            .frame(maxHeight: .infinity, alignment: .top)
+            .frame(maxHeight: .infinity, alignment: .center)
             .safeAreaInset(edge: .bottom) {
                 Group {
                     if page < 2 {

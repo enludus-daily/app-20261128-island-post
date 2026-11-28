@@ -9,21 +9,24 @@ struct HomeView: View {
         ZStack {
             LinearGradient(colors: [Theme.seaLight, Theme.sea], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
             if sizeClass == .regular {
-                HStack(spacing: Theme.gapL) {
-                    VStack(spacing: Theme.gapM) {
-                        HomeHeader()
-                        IslandCard()
+                GeometryReader { geo in
+                    let side = min(340, max(240, geo.size.width * 0.45))
+                    HStack(spacing: Theme.gapM) {
+                        VStack(spacing: Theme.gapM) {
+                            HomeHeader()
+                            IslandCard()
+                        }
+                        VStack(spacing: Theme.gapM) {
+                            TodayCard()
+                            BridgeCard()
+                            HomeMenu()
+                            Spacer(minLength: 0)
+                            DailyButton()
+                        }
+                        .frame(width: side)
                     }
-                    VStack(spacing: Theme.gapM) {
-                        TodayCard()
-                        BridgeCard()
-                        HomeMenu()
-                        Spacer(minLength: 0)
-                        DailyButton()
-                    }
-                    .frame(width: 340)
+                    .padding(Theme.gapM)
                 }
-                .padding(Theme.gapL)
             } else {
                 VStack(spacing: Theme.gapM) {
                     HomeHeader()

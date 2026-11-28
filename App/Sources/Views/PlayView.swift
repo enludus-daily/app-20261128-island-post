@@ -9,20 +9,23 @@ struct PlayView: View {
         ZStack {
             Theme.sea.ignoresSafeArea()
             if sizeClass == .regular {
-                HStack(spacing: Theme.gapM) {
-                    MapArea().padding(.vertical, Theme.gapM)
-                    VStack(spacing: Theme.gapM) {
-                        PlayHeader()
-                        SunBar()
-                        MailList()
-                        Spacer(minLength: 0)
-                        ToolPicker()
-                        ActionBar()
+                GeometryReader { geo in
+                    // 右の列は画面の 45% まで（狭い画面で地図がつぶれないように）
+                    let side = min(340, max(240, geo.size.width * 0.45))
+                    HStack(spacing: Theme.gapM) {
+                        MapArea().padding(.vertical, Theme.gapM)
+                        VStack(spacing: Theme.gapM) {
+                            PlayHeader()
+                            SunBar()
+                            ScrollView { MailList() }
+                            ToolPicker()
+                            ActionBar()
+                        }
+                        .frame(width: side)
+                        .padding(.vertical, Theme.gapM)
                     }
-                    .frame(width: 340)
-                    .padding(.vertical, Theme.gapM)
+                    .padding(.horizontal, Theme.gapM)
                 }
-                .padding(.horizontal, Theme.gapM)
             } else {
                 VStack(spacing: Theme.gapS) {
                     PlayHeader().padding(.horizontal, Theme.gapM)
@@ -295,7 +298,9 @@ struct MapArea: View {
 
     var body: some View {
         let p = model.puzzle
-        let vp = Viewport.around(open: p.openIslets, teaser: nil)
+        // 今日の配達先がある小島だけを見せる（地図を大きく）
+        let today = Set(p.mail.map { World.islet(ofResident: $0.resident) }).subtracting([0])
+        let vp = Viewport.around(open: today, teaser: nil)
         GeometryReader { geo in
             let size = geo.size
             let s = vp.tile(in: size)

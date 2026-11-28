@@ -115,7 +115,7 @@ struct IslandPainter {
             default: false
             }
         }
-        for cell in landCells where green(cell) { blob(&ctx, cell, color: Theme.grass, grow: -s * 0.04, merge: green) }
+        for cell in landCells where green(cell) { blob(&ctx, cell, color: Theme.grass, grow: 0, merge: green) }
         // 草の模様（決まった位置に短い線）
         for cell in landCells where ground(cell) == .grass {
             let r = viewport.rect(cell, in: size)
@@ -165,13 +165,26 @@ struct IslandPainter {
 
     /// 角の丸いマスを、同じ種類のとなりとつないで塗る（島の形がなめらかになる）
     func blob(_ ctx: inout GraphicsContext, _ cell: Cell, color: Color, grow: CGFloat, merge: (Cell) -> Bool) {
-        let r = viewport.rect(cell, in: size).insetBy(dx: -grow, dy: -grow)
+        let base = viewport.rect(cell, in: size)
+        let r = base.insetBy(dx: -grow, dy: -grow)
         var p = Path(roundedRect: r, cornerRadius: s * 0.38)
-        let h = r.width / 2
-        if merge(Cell(cell.r, cell.c + 1)) { p.addRect(CGRect(x: r.midX, y: r.minY, width: h + 0.5, height: r.height)) }
-        if merge(Cell(cell.r, cell.c - 1)) { p.addRect(CGRect(x: r.minX - 0.5, y: r.minY, width: h + 0.5, height: r.height)) }
-        if merge(Cell(cell.r + 1, cell.c)) { p.addRect(CGRect(x: r.minX, y: r.midY, width: r.width, height: h + 0.5)) }
-        if merge(Cell(cell.r - 1, cell.c)) { p.addRect(CGRect(x: r.minX, y: r.minY - 0.5, width: r.width, height: h + 0.5)) }
+        // となりへのつなぎは、マスの境目を 1pt こえて重ねる（すき間の線を出さない）
+        let o: CGFloat = 1
+        let right = merge(Cell(cell.r, cell.c + 1)), left = merge(Cell(cell.r, cell.c - 1))
+        let down = merge(Cell(cell.r + 1, cell.c)), up = merge(Cell(cell.r - 1, cell.c))
+        if right { p.addRect(CGRect(x: base.midX, y: r.minY, width: base.maxX - base.midX + o, height: r.height)) }
+        if left { p.addRect(CGRect(x: base.minX - o, y: r.minY, width: base.midX - base.minX + o, height: r.height)) }
+        if down { p.addRect(CGRect(x: r.minX, y: base.midY, width: r.width, height: base.maxY - base.midY + o)) }
+        if up { p.addRect(CGRect(x: r.minX, y: base.minY - o, width: r.width, height: base.midY - base.minY + o)) }
+        // 4 つ角がそろっていれば角も埋める
+        for (dr, dc) in [(-1, -1), (-1, 1), (1, -1), (1, 1)] {
+            let side1 = dr < 0 ? up : down, side2 = dc < 0 ? left : right
+            if side1 && side2 && merge(Cell(cell.r + dr, cell.c + dc)) {
+                let x = dc < 0 ? base.minX - o : base.midX
+                let y = dr < 0 ? base.minY - o : base.midY
+                p.addRect(CGRect(x: x, y: y, width: base.width / 2 + o, height: base.height / 2 + o))
+            }
+        }
         ctx.fill(p, with: .color(color))
     }
 
