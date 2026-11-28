@@ -1,21 +1,21 @@
 {
   "_doc": "App Store Connect に API で入れる情報（.github/workflows/asc.yml の metadata が読む）。文字数：name・subtitle 30、keywords 100（カンマ区切り）、promotionalText 170、description 4000。カテゴリの ID は EDUCATION・PRODUCTIVITY・UTILITIES・LIFESTYLE・HEALTH_AND_FITNESS など。審査への提出と App プライバシーの申告は本人が行う。",
   "locale": "ja",
-  "name": "",
-  "subtitle": "",
-  "primaryCategory": "",
-  "secondaryCategory": "",
+  "name": "しまの郵便屋さん：道順パズル",
+  "subtitle": "日暮れまでに島じゅうへ配達",
+  "primaryCategory": "GAMES",
+  "secondaryCategory": "ENTERTAINMENT",
   "supportUrl": "https://github.com/enludus-daily/app-20261128-island-post/issues",
   "privacyPolicyUrl": "https://github.com/enludus-daily/app-20261128-island-post/blob/main/PRIVACY.md",
-  "keywords": "",
-  "promotionalText": "",
-  "description": "",
-  "whatToTest": "",
+  "keywords": "郵便,配達,道順,パズル,島,島ぐらし,住人,ルート,手紙,小包,一筆書き,毎日,脳トレ,のんびり,カジュアル",
+  "promotionalText": "朝の郵便を、日が暮れる前に全部届けよう。指で道順をなぞって、速達は12時までに、重い小包はあとで。届けるほど住人と仲良くなり、橋がかかって島が広がります。",
+  "description": "しまの郵便屋さんは、南の小島の郵便屋さんになって、毎朝届く手紙と小包を日が暮れる前に全部届ける道順パズルです。\n\n■ 遊び方\n・郵便局から家まで、島の上を指でなぞって道順を引きます\n・家ごとに「着く時刻」が出るので、順番を入れかえながら考えます\n・速達は 12:00 まで。遅れると留守で届きません\n・小包は船着き場で受け取ります。持っている間は歩みが遅くなるので、受け取るのはあとの方が得\n・道具は 1 日 1 つ。坂に強い徒歩、平地が速い自転車、浅瀬を渡れる小舟\n・「出発」で郵便屋さんが歩き、日の入りまでに全部届けたら星 3 つ\n\n■ 毎日の島\n・日付で決まる今日の郵便。だれでも同じ日は同じ問題\n・倒木で道がふさがる日もあります\n・練習の島はいくらでも遊べます\n\n■ 島が広がる\n・届けるほど住人と仲良くなり、おみやげをもらえます（72 個の図鑑）\n・仲良し度がたまると橋がかかり、灯台・畑・漁港の小島へ\n・住人 12 人、それぞれの一言\n\n■ Pro（買い切り）\n・小島 3 → 8 つ、住人 12 → 24 人\n・過去 30 日の島\n・のんびりモード（練習で日の入りなし）\n・郵便屋さんの服 4 色\n・Pro の小島は 1 日 1 回おためしで配れます\n\n広告はありません。記録はすべてこの iPhone の中だけに保存し、外に送りません。",
+  "whatToTest": "・はじめての 3 ページの案内のあと、「今日の配達へ」で島が出るか\n・郵便局から指でなぞって道順が引けるか（離れたマスに指を置くと最短の道でつながる、1 つ前のマスに戻ると消える）\n・家ごとに着く時刻の吹き出しが出るか、速達が 12:00 を過ぎると赤くなるか\n・道具（徒歩・自転車・小舟）を変えると時刻が変わるか、小舟で浅瀬を渡れるか\n・「出発」で郵便屋さんが歩き、届くたびに「+♥」と音・振動、日の入りを過ぎると地図が暗くなるか\n・結果の星・仲良し度・おみやげ、ホームの「次の橋」が進むか\n・設定 > Pro を見る で課金の画面が出て、購入と復元ができるか",
   "en-US": {
-    "name": "",
-    "subtitle": "",
-    "keywords": "",
-    "promotionalText": "",
-    "description": ""
+    "name": "Island Post: Route Puzzle",
+    "subtitle": "Deliver every letter by sunset",
+    "keywords": "postman,mail,delivery,route,puzzle,island,islanders,path,letters,parcels,daily,brain,cozy,casual",
+    "promotionalText": "Deliver the morning mail before sunset. Trace your route, rush the express letters, save heavy parcels for later — and open bridges as islanders become friends.",
+    "description": "Island Post is a daily route puzzle. You're the postie of a tiny tropical island, and every morning brings new letters and parcels to deliver before sunset.\n\nHOW TO PLAY\n• Trace a route from the post office across the island with your finger\n• Each house shows when you'll arrive — reorder your stops to save time\n• Express letters must arrive by 12:00, or nobody's home\n• Parcels wait at the pier and slow you down while you carry them — pick them up late\n• Choose one tool a day: walk (good on hills), bike (fast on flat ground) or boat (crosses the shallows)\n• Tap Go! and deliver everything before sunset for three stars\n\nA NEW ISLAND EVERY DAY\n• Today's mail is the same for everyone on the same day\n• Fallen trees block different paths each day\n• Unlimited practice islands\n\nYOUR ISLAND GROWS\n• Deliveries build friendship and bring gifts (72 to collect)\n• Enough friendship builds bridges to the Lighthouse, Farm and Harbor islets\n• 12 islanders, each with their own story\n\nPRO (ONE-TIME PURCHASE)\n• Islets 3 → 8, islanders 12 → 24\n• Play the last 30 days\n• Relaxed mode (no sunset in practice)\n• 4 postie outfits\n• Try a Pro islet once a day for free\n\nNo ads. Your records stay on this iPhone and are never sent anywhere."
   }
 }

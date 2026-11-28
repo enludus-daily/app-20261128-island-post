@@ -116,7 +116,7 @@ final class AppModel {
     /// 作った問題の控え（毎回作り直すと重いので。日付と小島で決まる）
     @ObservationIgnored private var cache: [String: Puzzle] = [:]
 
-    private func puzzle(seedKey: String, open: Set<Int>) -> Puzzle {
+    private func makePuzzle(seedKey: String, open: Set<Int>) -> Puzzle {
         let key = seedKey + "|" + open.sorted().map(String.init).joined(separator: ",")
         if let p = cache[key] { return p }
         let p = PuzzleMaker.make(seed: Days.seed(seedKey), open: open)
@@ -126,7 +126,7 @@ final class AppModel {
 
     /// 毎日の島（その日に初めて作ったときの小島で決まる）。画面を描く間は保存を書き換えない
     func dailyPuzzle(_ day: String) -> Puzzle {
-        puzzle(seedKey: day, open: save.dailyOpen[day] ?? openIslets)
+        makePuzzle(seedKey: day, open: save.dailyOpen[day] ?? openIslets)
     }
 
     /// その日の小島を控える（起動したとき・日付が変わったとき）
@@ -149,7 +149,7 @@ final class AppModel {
     func startPast(_ day: String) {
         guard pro else { activeSheet = .paywall; return }
         activeSheet = nil
-        start(puzzle(seedKey: day, open: openIslets), run: .past(day))
+        start(makePuzzle(seedKey: day, open: openIslets), run: .past(day))
     }
 
     func startPractice() {
@@ -164,7 +164,7 @@ final class AppModel {
         activeSheet = nil
         var open = openIslets
         open.insert(next)
-        start(puzzle(seedKey: "trial-" + today, open: open), run: .trial)
+        start(makePuzzle(seedKey: "trial-" + today, open: open), run: .trial)
     }
 
     /// 近い順に回る道を引く（ヒント。近い順だと間に合わない日もある）
